@@ -2515,3 +2515,20 @@ textarea {
     gap: 0.25rem;
   }
 }
+
+/* --- Gumb za SUS vprašalnik v nogi ---------------------------------------------- */
+
+.footer-button {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--paper);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}

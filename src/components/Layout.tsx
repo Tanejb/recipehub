@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { trackEvent } from '../lib/analytics'
+import { SUS_URL } from '../lib/variant'
 import { useUserData } from '../state/UserData'
 
 const NAV = [
@@ -118,6 +120,17 @@ export default function Layout() {
             </p>
             <p>
               <Link to="/viri-fotografij">Viri fotografij</Link> (Openverse, CC BY)
+            </p>
+            <p>
+              <a
+                href={SUS_URL}
+                className="footer-button"
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackEvent('sus_odprt')}
+              >
+                Oceni uporabnost strani
+              </a>
             </p>
           </div>
         </div>
