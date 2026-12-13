@@ -2294,3 +2294,224 @@ textarea {
   color: var(--ink-soft);
   padding-top: 0.35rem;
 }
+
+/* --- Različica B strani recepta: sestavine ob naslovu, že na prvem zaslonu ------ */
+
+.detail-b {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  grid-template-areas:
+    'head side'
+    'figure side'
+    'steps side';
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.detail-b-head {
+  grid-area: head;
+}
+
+.detail-b-figure {
+  grid-area: figure;
+}
+
+.detail-b-steps {
+  grid-area: steps;
+}
+
+.detail-b-side {
+  grid-area: side;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.recipe-b .article-actions a[href='#sestavine'] {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .detail-b {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'figure'
+      'side'
+      'steps';
+  }
+
+  .detail-b-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .recipe-b .article-actions a[href='#sestavine'] {
+    display: inline-flex;
+  }
+}
+
+/* --- Različica B dodajanja recepta: čarovnik po korakih ------------------------- */
+
+.wizard-progress {
+  margin-bottom: 2rem;
+}
+
+.wizard-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.75rem;
+}
+
+.wizard-progress ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+}
+
+.wizard-progress li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 4px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.wizard-progress li.is-done {
+  border-top-color: var(--olive);
+}
+
+.wizard-progress li.is-current {
+  border-top-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.wizard-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 0.8rem;
+}
+
+.wizard-progress li.is-done .wizard-dot {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--paper);
+}
+
+.wizard-progress li.is-current .wizard-dot {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.wizard-title {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+.wizard-title:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 4px;
+}
+
+.wizard-title .section-no {
+  margin-right: 0.6rem;
+}
+
+.wizard-title .optional {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.wizard-actions .btn-ghost {
+  order: -1;
+}
+
+.review-block {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.review-head h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+.review-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.review-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0.75rem 0 0;
+}
+
+.review-facts dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.review-facts dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+.review-photo {
+  max-width: 280px;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.review-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+@media (max-width: 700px) {
+  .wizard-label {
+    display: none;
+  }
+
+  .wizard-progress ol {
+    gap: 0.25rem;
+  }
+}
