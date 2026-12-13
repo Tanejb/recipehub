@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type For
 import { Link, useNavigate } from 'react-router-dom'
 import { useAsync } from '../hooks/useAsync'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { trackEvent } from '../lib/analytics'
 import { createRecipe, getCategoriesWithCounts } from '../lib/api'
 import { difficultyLabel } from '../lib/format'
 import { MAX_UPLOAD_MB, prepareImage } from '../lib/image'
@@ -129,6 +130,8 @@ export default function AddRecipePageB() {
   const toast = useToast()
   const categories = useAsync(getCategoriesWithCounts, [])
 
+  useEffect(() => trackEvent('recept_forma_odprta'), [])
+
   const [draft, setDraft] = useState<Draft>(() => loadDraft() ?? emptyDraft())
   const [restored] = useState(() => {
     const d = loadDraft()
@@ -142,6 +145,7 @@ export default function AddRecipePageB() {
   const [step, setStep] = useState(0)
   const [checked, setChecked] = useState<number[]>([])
   const stepHeading = useRef<HTMLHeadingElement>(null)
+  const furthestStep = useRef(0)
   const [submitting, setSubmitting] = useState(false)
   const [savedAt, setSavedAt] = useState<Date | null>(null)
   const summaryRef = useRef<HTMLDivElement>(null)
@@ -275,6 +279,10 @@ export default function AddRecipePageB() {
   }
 
   function goTo(n: number) {
+    if (n > furthestStep.current) {
+      furthestStep.current = n
+      trackEvent(`recept_forma_korak_${n + 1}`)
+    }
     setStep(n)
     // Fokus gre na naslov novega koraka, da ga bralnik zaslona prebere.
     setTimeout(() => {
@@ -288,6 +296,7 @@ export default function AddRecipePageB() {
     if (step < LAST_STEP) {
       const found = validate(draft).filter((x) => stepOfField(x.id) === step)
       if (found.length) {
+        trackEvent('recept_forma_napake')
         setChecked((c) => (c.includes(step) ? c : [...c, step]))
         setTimeout(() => summaryRef.current?.focus(), 0)
         return
@@ -297,6 +306,7 @@ export default function AddRecipePageB() {
     }
     const found = validate(draft)
     if (found.length) {
+      trackEvent('recept_forma_napake')
       // Če je ob oddaji kaj narobe, se vrnemo na prvi korak z napako.
       setChecked([0, 1, 2, 3])
       setStep(Math.min(...found.map((x) => stepOfField(x.id))))
@@ -323,6 +333,7 @@ export default function AddRecipePageB() {
       } catch {
         // ni pomembno
       }
+      trackEvent('recept_objavljen')
       toast(`Recept »${draft.title.trim()}« je objavljen.`)
       navigate(`/recepti/${slug}`)
     } catch (err) {

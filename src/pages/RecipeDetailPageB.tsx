@@ -18,6 +18,7 @@ import {
   removeMyRating,
 } from '../lib/api'
 import { difficultyLabel, formatMinutes, formatRating, plural } from '../lib/format'
+import { trackEvent } from '../lib/analytics'
 import { ensureVisitor } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
 import { formatQuantity } from '../lib/units'
@@ -86,6 +87,8 @@ function RecipeArticleB({ recipe, onRatingChanged }: { recipe: Recipe; onRatingC
         .map((ing) => ({ ...ing, amount: ing.amount == null ? null : Math.round(ing.amount * scale * 100) / 100 }))
       const { added, updated } = await addIngredientsToShoppingList(recipe.id, items)
       await refreshShoppingCount()
+      trackEvent('seznam_dodano')
+      if (updated > 0) trackEvent('seznam_ponovno_dodajanje')
       const ingredientsWord = (n: number) => `${n} ${plural(n, ['sestavina', 'sestavini', 'sestavine', 'sestavin'])}`
       const parts = [
         added > 0 && `${plural(added, ['dodana je', 'dodani sta', 'dodane so', 'dodanih je'])} ${ingredientsWord(added)}`,

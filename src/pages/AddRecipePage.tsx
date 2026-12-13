@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type For
 import { Link, useNavigate } from 'react-router-dom'
 import { useAsync } from '../hooks/useAsync'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { trackEvent } from '../lib/analytics'
 import { createRecipe, getCategoriesWithCounts } from '../lib/api'
 import { difficultyLabel } from '../lib/format'
 import { MAX_UPLOAD_MB, prepareImage } from '../lib/image'
@@ -119,6 +120,8 @@ export default function AddRecipePage() {
   const navigate = useNavigate()
   const toast = useToast()
   const categories = useAsync(getCategoriesWithCounts, [])
+
+  useEffect(() => trackEvent('recept_forma_odprta'), [])
 
   const [draft, setDraft] = useState<Draft>(() => loadDraft() ?? emptyDraft())
   const [restored] = useState(() => {
@@ -267,6 +270,7 @@ export default function AddRecipePage() {
     setAttempted(true)
     const found = validate(draft)
     if (found.length) {
+      trackEvent('recept_forma_napake')
       // Povzetek napak dobi fokus, da ga bralnik zaslona takoj prebere.
       setTimeout(() => summaryRef.current?.focus(), 0)
       return
@@ -291,6 +295,7 @@ export default function AddRecipePage() {
       } catch {
         // ni pomembno
       }
+      trackEvent('recept_objavljen')
       toast(`Recept »${draft.title.trim()}« je objavljen.`)
       navigate(`/recepti/${slug}`)
     } catch (err) {
